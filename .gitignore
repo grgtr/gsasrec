@@ -1,0 +1,11 @@
+gsasrec_env/
+.venv/
+.vscode/
+.pytest_cache/
+__pycache__/
+*.pyc
+*.tmp
+
+# trained checkpoints of our runs (kept on the training host: runs/models/*.pt)
+models/
+runs/models/

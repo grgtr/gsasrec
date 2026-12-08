@@ -1,0 +1,5 @@
+epoch 0 loss 0.6301 val ndcg@10 0.0060 best 0.0060@0
+epoch 10 loss 0.2743 val ndcg@10 0.0284 best 0.0284@10
+epoch 20 loss 0.2209 val ndcg@10 0.0264 best 0.0328@11
+epoch 30 loss 0.2115 val ndcg@10 0.0210 best 0.0328@11
+ml1m-mf-bpr-reg1e-5-s1 TEST {'ndcg@10': 0.031542628076727634, 'recall@1': 0.008443708609271523, 'recall@10': 0.06506622516556292}

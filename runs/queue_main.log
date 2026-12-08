@@ -1,0 +1,9 @@
+group main: 3 configs, 3 not finished
+queue: 3 runs to do, parallel=1
+23:25:34 start ml1m-gbce-k1-t0.0-s1 (attempt 1)
+23:34:19 done  ml1m-gbce-k1-t0.0-s1 rc=0 in 8.8 min
+23:34:19 start ml1m-softmax_full-s1 (attempt 1)
+23:41:59 done  ml1m-softmax_full-s1 rc=0 in 7.7 min
+23:41:59 start ml1m-gbce-k256-t0.75-s1 (attempt 1)
+00:03:29 done  ml1m-gbce-k256-t0.75-s1 rc=0 in 21.5 min
+all groups finished

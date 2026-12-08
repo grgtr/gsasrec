@@ -1,0 +1,9 @@
+# torch must come from the cu128 index on RTX 50xx (Blackwell): uv pip install torch --index-url https://download.pytorch.org/whl/cu128
+torch>=2.7
+numpy
+pandas
+scipy
+matplotlib
+tqdm
+torchinfo
+pytest

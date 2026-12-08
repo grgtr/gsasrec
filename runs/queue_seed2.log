@@ -1,0 +1,17 @@
+group extra: 7 configs, 7 not finished
+queue: 7 runs to do, parallel=4
+06:38:26 start ml1m-gbce-k1-t0.0-s2 (attempt 1)
+06:38:26 start ml1m-softmax_full-s2 (attempt 1)
+06:38:26 start ml1m-gbce-k256-t0.75-s2 (attempt 1)
+06:38:26 start ml1m-gbce-k1-t0.25-s2 (attempt 1)
+07:05:01 done  ml1m-softmax_full-s2 rc=0 in 26.6 min
+07:05:01 start ml1m-gbce-k1-t0.5-s2 (attempt 1)
+07:20:51 done  ml1m-gbce-k256-t0.75-s2 rc=0 in 42.4 min
+07:20:51 start ml1m-gbce-k1-t0.75-s2 (attempt 1)
+07:24:11 done  ml1m-gbce-k1-t0.25-s2 rc=0 in 45.8 min
+07:24:11 start ml1m-gbce-k1-t1.0-s2 (attempt 1)
+07:30:06 done  ml1m-gbce-k1-t0.0-s2 rc=0 in 51.7 min
+07:44:56 done  ml1m-gbce-k1-t0.5-s2 rc=0 in 39.9 min
+07:52:06 done  ml1m-gbce-k1-t0.75-s2 rc=0 in 31.3 min
+07:56:31 done  ml1m-gbce-k1-t1.0-s2 rc=0 in 32.3 min
+all groups finished

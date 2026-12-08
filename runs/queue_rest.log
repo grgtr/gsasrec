@@ -1,0 +1,65 @@
+group calib: 3 configs, 3 not finished
+queue: 3 runs to do, parallel=4
+00:03:53 start ml1m-gbce-k128-t0.5-s1 (attempt 1)
+00:03:53 start ml1m-gbce-k256-t1.0-s1 (attempt 1)
+00:03:53 start ml1m-ssm-k16-s1 (attempt 1)
+00:39:03 done  ml1m-ssm-k16-s1 rc=0 in 35.2 min
+00:45:33 done  ml1m-gbce-k128-t0.5-s1 rc=0 in 41.7 min
+00:51:48 done  ml1m-gbce-k256-t1.0-s1 rc=0 in 47.9 min
+group ssm: 5 configs, 4 not finished
+queue: 4 runs to do, parallel=4
+00:51:48 start ml1m-ssm-k1-s1 (attempt 1)
+00:51:48 start ml1m-ssm-k4-s1 (attempt 1)
+00:51:48 start ml1m-ssm-k64-s1 (attempt 1)
+00:51:48 start ml1m-ssm-k256-s1 (attempt 1)
+01:23:28 done  ml1m-ssm-k4-s1 rc=0 in 31.7 min
+01:23:33 done  ml1m-ssm-k64-s1 rc=0 in 31.8 min
+01:27:13 done  ml1m-ssm-k256-s1 rc=0 in 35.4 min
+01:27:18 done  ml1m-ssm-k1-s1 rc=0 in 35.5 min
+group grid: 25 configs, 22 not finished
+queue: 22 runs to do, parallel=4
+01:27:18 start ml1m-gbce-k1-t0.25-s1 (attempt 1)
+01:27:18 start ml1m-gbce-k1-t0.5-s1 (attempt 1)
+01:27:18 start ml1m-gbce-k1-t0.75-s1 (attempt 1)
+01:27:18 start ml1m-gbce-k1-t1.0-s1 (attempt 1)
+02:02:18 done  ml1m-gbce-k1-t0.75-s1 rc=0 in 35.0 min
+02:02:18 start ml1m-gbce-k4-t0.0-s1 (attempt 1)
+02:04:58 done  ml1m-gbce-k1-t0.5-s1 rc=0 in 37.7 min
+02:04:58 start ml1m-gbce-k4-t0.25-s1 (attempt 1)
+02:12:38 done  ml1m-gbce-k1-t1.0-s1 rc=0 in 45.3 min
+02:12:38 start ml1m-gbce-k4-t0.5-s1 (attempt 1)
+02:17:48 done  ml1m-gbce-k1-t0.25-s1 rc=0 in 50.5 min
+02:17:48 start ml1m-gbce-k4-t0.75-s1 (attempt 1)
+02:31:44 done  ml1m-gbce-k4-t0.25-s1 rc=0 in 26.8 min
+02:31:44 start ml1m-gbce-k4-t1.0-s1 (attempt 1)
+02:48:34 done  ml1m-gbce-k4-t0.0-s1 rc=0 in 46.3 min
+02:48:34 start ml1m-gbce-k16-t0.0-s1 (attempt 1)
+02:52:49 done  ml1m-gbce-k4-t0.5-s1 rc=0 in 40.2 min
+02:52:49 start ml1m-gbce-k16-t0.25-s1 (attempt 1)
+02:56:14 done  ml1m-gbce-k4-t0.75-s1 rc=0 in 38.4 min
+02:56:14 start ml1m-gbce-k16-t0.5-s1 (attempt 1)
+03:31:34 done  ml1m-gbce-k4-t1.0-s1 rc=0 in 59.8 min
+03:31:34 start ml1m-gbce-k16-t0.75-s1 (attempt 1)
+03:31:39 done  ml1m-gbce-k16-t0.5-s1 rc=0 in 35.4 min
+03:31:39 start ml1m-gbce-k16-t1.0-s1 (attempt 1)
+03:35:09 done  ml1m-gbce-k16-t0.25-s1 rc=0 in 42.3 min
+03:35:09 start ml1m-gbce-k64-t0.0-s1 (attempt 1)
+03:49:14 done  ml1m-gbce-k16-t0.0-s1 rc=0 in 60.7 min
+03:49:14 start ml1m-gbce-k64-t0.25-s1 (attempt 1)
+04:04:49 done  ml1m-gbce-k16-t0.75-s1 rc=0 in 33.3 min
+04:04:49 start ml1m-gbce-k64-t0.5-s1 (attempt 1)
+04:41:24 done  ml1m-gbce-k64-t0.0-s1 rc=0 in 66.3 min
+04:41:24 start ml1m-gbce-k64-t0.75-s1 (attempt 1)
+04:51:59 done  ml1m-gbce-k16-t1.0-s1 rc=0 in 80.3 min
+04:51:59 start ml1m-gbce-k64-t1.0-s1 (attempt 1)
+05:05:39 done  ml1m-gbce-k64-t0.25-s1 rc=0 in 76.4 min
+05:05:39 start ml1m-gbce-k256-t0.0-s1 (attempt 1)
+05:17:29 done  ml1m-gbce-k64-t0.5-s1 rc=0 in 72.7 min
+05:17:29 start ml1m-gbce-k256-t0.25-s1 (attempt 1)
+05:57:54 done  ml1m-gbce-k256-t0.0-s1 rc=0 in 52.3 min
+05:57:54 start ml1m-gbce-k256-t0.5-s1 (attempt 1)
+05:59:04 done  ml1m-gbce-k64-t0.75-s1 rc=0 in 77.7 min
+06:10:54 done  ml1m-gbce-k64-t1.0-s1 rc=0 in 78.9 min
+06:25:54 done  ml1m-gbce-k256-t0.25-s1 rc=0 in 68.4 min
+06:32:39 done  ml1m-gbce-k256-t0.5-s1 rc=0 in 34.8 min
+all groups finished
