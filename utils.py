@@ -33,7 +33,8 @@ def build_model(config: GSASRecExperimentConfig):
     # NB: the original gSASRec-pytorch did not pass reuse_item_embeddings here, so the option was silently ignored
     model = GSASRec(num_items, sequence_length=config.sequence_length, embedding_dim=config.embedding_dim,
                     num_heads=config.num_heads, num_blocks=config.num_blocks, dropout_rate=config.dropout_rate,
-                    reuse_item_embeddings=config.reuse_item_embeddings)
+                    reuse_item_embeddings=config.reuse_item_embeddings,
+                    fast_attention=getattr(config, 'fast_attention', False))
     return model
 
 

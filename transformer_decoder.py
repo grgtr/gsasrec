@@ -76,14 +76,39 @@ class MultiHeadAttention(nn.Module):
         return outputs, attention_weights
 
 
+class FastMultiHeadAttention(MultiHeadAttention):
+    """Same function as MultiHeadAttention (same parameters), computed with F.scaled_dot_product_attention.
+
+    The original masks keys whose vector is all zeros (padding), applies causality, takes the softmax (NaN of a fully masked row ->
+    0) and zeroes the rows of all-zero queries. Here the padding/causal masks are merged into one boolean mask, rows without any
+    allowed key attend to themselves (finite) and are zeroed afterwards, which gives the same output and gradients.
+    Returns (output, None): the attention weights are not materialised.
+    """
+
+    def forward(self, queries, keys, causality=False):
+        B, S, D = queries.shape
+        H = self.num_heads
+        split = lambda x: x.view(B, S, H, D // H).transpose(1, 2)           # [B, H, S, D/H]
+        Q, K, V = split(self.query_proj(queries)), split(self.key_proj(keys)), split(self.val_proj(keys))
+        allowed = (keys.abs().sum(-1) != 0)[:, None, :].expand(B, S, S)      # key is not padding
+        if causality:
+            allowed = allowed & torch.ones(S, S, dtype=torch.bool, device=keys.device).tril()[None]
+        row_ok = allowed.any(-1)                                             # [B, S]
+        allowed = allowed | (~row_ok)[:, :, None] & torch.eye(S, dtype=torch.bool, device=keys.device)[None]
+        out = F.scaled_dot_product_attention(Q, K, V, attn_mask=allowed[:, None], dropout_p=self.dropout.p if self.training else 0.0)
+        keep = row_ok & (queries.abs().sum(-1) != 0)                         # [B, S]
+        out = out * keep[:, None, :, None]
+        return out.transpose(1, 2).reshape(B, S, D), None
+
+
 class TransformerBlock(nn.Module):
-    def __init__(self, dim, num_heads, hidden_dim, dropout_rate=0.5, causality=True):
+    def __init__(self, dim, num_heads, hidden_dim, dropout_rate=0.5, causality=True, fast_attention=False):
         super(TransformerBlock, self).__init__()
         
         self.first_norm = nn.LayerNorm(dim)
         self.second_norm = nn.LayerNorm(dim)
         
-        self.multihead_attention = MultiHeadAttention(dim, num_heads, dropout_rate)
+        self.multihead_attention = (FastMultiHeadAttention if fast_attention else MultiHeadAttention)(dim, num_heads, dropout_rate)
         
         self.dense1 = nn.Linear(dim, hidden_dim)
         self.dense2 = nn.Linear(hidden_dim, dim)

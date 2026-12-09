@@ -1,0 +1,87 @@
+# round 1: baselines
+k4__bce__s1
+k4__gbce_t0.75__s1
+k4__gbce_t1.0__s1
+k4__ssm__s1
+k16__bce__s1
+k16__gbce_t0.75__s1
+k16__gbce_t1.0__s1
+k16__ssm__s1
+# round 1: B1 at k=4, gSSM t=0.5 at k=16
+k4__ssm_mask__s1
+k4__gssm_t0.5__s1
+k4__gssm_t1.0__s1
+k16__gssm_t0.5__s1
+# round 1: C0, C2, C3 at k=4
+k4__gbce_beta0.1__s1
+k4__gbce_beta0.03__s1
+k4__gbce_beta0.01__s1
+k4__gbce_hard__s1
+k4__gbce_sched__s1
+# round 1: rest of B1/C0/C2/C3 at k=16
+k16__ssm_mask__s1
+k16__gssm_t1.0__s1
+k16__gbce_beta0.1__s1
+k16__gbce_beta0.03__s1
+k16__gbce_beta0.01__s1
+k16__gbce_hard__s1
+k16__gbce_sched__s1
+# round 1: C1 popularity
+k4__gbce_pop_iw__s1
+k4__gbce_pop__s1
+k16__gbce_pop_iw__s1
+k16__gbce_pop__s1
+# seed 2: baselines
+k4__bce__s2
+k4__gbce_t0.75__s2
+k4__gbce_t1.0__s2
+k4__ssm__s2
+k16__bce__s2
+k16__gbce_t0.75__s2
+k16__gbce_t1.0__s2
+k16__ssm__s2
+# seed 2: B1/C0 at k=4
+k4__ssm_mask__s2
+k4__gssm_t0.5__s2
+k4__gssm_t1.0__s2
+k4__gbce_beta0.1__s2
+k4__gbce_beta0.03__s2
+k4__gbce_beta0.01__s2
+# seed 2: B1/C0 at k=16
+k16__ssm_mask__s2
+k16__gssm_t0.5__s2
+k16__gssm_t1.0__s2
+k16__gbce_beta0.1__s2
+k16__gbce_beta0.03__s2
+k16__gbce_beta0.01__s2
+# seed 3: P1 at k=4
+k4__bce__s3
+k4__gbce_t0.75__s3
+k4__gbce_t1.0__s3
+k4__ssm__s3
+k4__ssm_mask__s3
+k4__gssm_t0.5__s3
+k4__gssm_t1.0__s3
+k4__gbce_beta0.1__s3
+k4__gbce_beta0.03__s3
+k4__gbce_beta0.01__s3
+# seed 2: P2/P3 at k=4 and 16
+k4__gbce_hard__s2
+k4__gbce_sched__s2
+k4__gbce_pop_iw__s2
+k4__gbce_pop__s2
+k16__gbce_hard__s2
+k16__gbce_sched__s2
+k16__gbce_pop_iw__s2
+k16__gbce_pop__s2
+# seed 3: P1 at k=16
+k16__bce__s3
+k16__gbce_t0.75__s3
+k16__gbce_t1.0__s3
+k16__ssm__s3
+k16__ssm_mask__s3
+k16__gssm_t0.5__s3
+k16__gssm_t1.0__s3
+k16__gbce_beta0.1__s3
+k16__gbce_beta0.03__s3
+k16__gbce_beta0.01__s3

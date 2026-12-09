@@ -2,7 +2,7 @@ import torch
 from transformer_decoder import TransformerBlock
 
 class GSASRec(torch.nn.Module):
-    def __init__ (self, num_items, sequence_length=200, embedding_dim=256, num_heads=4, num_blocks=3, dropout_rate=0.5, reuse_item_embeddings=False):
+    def __init__ (self, num_items, sequence_length=200, embedding_dim=256, num_heads=4, num_blocks=3, dropout_rate=0.5, reuse_item_embeddings=False, fast_attention=False):
         super(GSASRec, self).__init__()
         self.num_items = num_items
         self.sequence_length = sequence_length
@@ -15,7 +15,7 @@ class GSASRec(torch.nn.Module):
         self.position_embedding = torch.nn.Embedding(self.sequence_length, self.embedding_dim)
     
         self.transformer_blocks = torch.nn.ModuleList([
-            TransformerBlock(self.embedding_dim, self.num_heads, self.embedding_dim, dropout_rate)
+            TransformerBlock(self.embedding_dim, self.num_heads, self.embedding_dim, dropout_rate, fast_attention=fast_attention)
             for _ in range(num_blocks)
         ])
         self.seq_norm = torch.nn.LayerNorm(self.embedding_dim)
@@ -35,7 +35,7 @@ class GSASRec(torch.nn.Module):
         mask = (input != self.num_items + 1).float().unsqueeze(-1)
         
         bs = seq.size(0)
-        positions = torch.arange(seq.shape[1]).unsqueeze(0).repeat(bs, 1).to(input.device)
+        positions = torch.arange(seq.shape[1], device=input.device).unsqueeze(0).repeat(bs, 1)  # on-device: CUDA-graph safe
         pos_embeddings = self.position_embedding(positions)[:input.size(0)]
         seq = seq + pos_embeddings
         seq = self.embeddings_dropout(seq)

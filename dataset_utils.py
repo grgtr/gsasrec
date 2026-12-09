@@ -66,3 +66,17 @@ def load_eval(dataset_name: str, part: str, max_length: int) -> EvalData:
     inputs = left_pad(seqs, max_length, get_padding_value(dataset_name))
     rated = left_pad(seqs, max(len(s) for s in seqs), 0)  # padding value 0 is never a valid item
     return EvalData(inputs, rated, torch.tensor(targets, dtype=torch.long))
+
+
+def load_val_all(dataset_name: str, max_length: int) -> EvalData:
+    """Validation on ALL users (stage 2): input = the test input without its last item, target = that last item.
+
+    The target is never in the training data: train = seq[:-2] (seq[:-3] for the 512 official validation users) and the
+    target is seq[-2]. For the official validation users this is exactly the official validation example.
+    """
+    seqs = [s[:-1] for s in read_sequences(dataset_dir(dataset_name) / "test" / "input.txt")]
+    full = read_sequences(dataset_dir(dataset_name) / "test" / "input.txt")
+    targets = [s[-1] for s in full]
+    inputs = left_pad(seqs, max_length, get_padding_value(dataset_name))
+    rated = left_pad(seqs, max(len(s) for s in seqs), 0)
+    return EvalData(inputs, rated, torch.tensor(targets, dtype=torch.long))
