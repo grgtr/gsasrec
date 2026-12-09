@@ -52,3 +52,48 @@ queue: 64 runs to do, parallel=2
 10:53:59 start k16__gbce_sched__s1 (attempt 1)
 11:41:25 done   k16__gbce_sched__s1 rc=0 in 47.4 min
 11:41:25 start k16__gbce_t0.75__s2 (attempt 1)
+12:09:30 done   k16__gbce_t0.75__s2 rc=0 in 28.1 min
+12:09:30 start k16__gbce_beta0.03__s2 (attempt 1)
+12:13:50 done   k256__gbce_beta0.03__s1 rc=0 in 86.8 min
+12:13:50 start k4__gbce_beta0.1__s2 (attempt 1)
+12:40:45 done   k4__gbce_beta0.1__s2 rc=0 in 26.9 min
+12:40:45 start k4__gbce_beta0.01__s2 (attempt 1)
+12:51:21 done   k16__gbce_beta0.03__s2 rc=0 in 41.8 min
+12:51:21 start k4__bce__s2 (attempt 1)
+13:09:46 done   k4__gbce_beta0.01__s2 rc=0 in 29.0 min
+13:09:46 start k16__ssm_mask__s1 (attempt 1)
+13:14:21 done   k4__bce__s2 rc=0 in 23.0 min
+13:14:21 start k16__gssm_t1.0__s1 (attempt 1)
+13:32:16 done   k16__ssm_mask__s1 rc=0 in 22.5 min
+13:32:16 start k4__gbce_t1.0__s2 (attempt 1)
+13:38:36 done   k16__gssm_t1.0__s1 rc=0 in 24.3 min
+13:38:36 start k4__ssm__s2 (attempt 1)
+13:55:16 done   k4__ssm__s2 rc=0 in 16.7 min
+13:55:16 start k16__bce__s2 (attempt 1)
+14:17:31 done   k4__gbce_t1.0__s2 rc=0 in 45.3 min
+14:17:31 start k16__gbce_t1.0__s2 (attempt 1)
+14:25:02 done   k16__bce__s2 rc=0 in 29.8 min
+14:25:02 start k16__ssm__s2 (attempt 1)
+14:47:27 done   k16__ssm__s2 rc=0 in 22.4 min
+14:53:12 done   k16__gbce_t1.0__s2 rc=0 in 35.7 min
+queue finished
+queue: 6 runs to do, parallel=2
+15:22:31 start k4__gbce_t0.75__s3 (attempt 1)
+15:22:31 start k4__gbce_beta0.03__s3 (attempt 1)
+15:47:31 done   k4__gbce_beta0.03__s3 rc=0 in 25.0 min
+15:47:31 start k4__gbce_beta0.01__s3 (attempt 1)
+15:49:37 done   k4__gbce_t0.75__s3 rc=0 in 27.1 min
+15:49:37 start k256__gbce_t0.75_mask__s1 (attempt 1)
+16:15:32 done   k4__gbce_beta0.01__s3 rc=0 in 28.0 min
+16:15:32 start k256__gbce_t0.75__s2 (attempt 1)
+16:22:07 done   k256__gbce_t0.75_mask__s1 rc=0 in 32.5 min
+16:22:07 start k256__gbce_beta0.03__s2 (attempt 1)
+16:53:12 done   k256__gbce_t0.75__s2 rc=0 in 37.7 min
+17:14:27 done   k256__gbce_beta0.03__s2 rc=0 in 52.3 min
+queue finished
+queue: 2 runs to do, parallel=2
+17:29:07 start k16__gbce_beta0.03__s3 (attempt 1)
+17:29:07 start k16__gbce_t0.75__s3 (attempt 1)
+17:56:37 done   k16__gbce_t0.75__s3 rc=0 in 27.5 min
+17:59:32 done   k16__gbce_beta0.03__s3 rc=0 in 30.4 min
+queue finished
